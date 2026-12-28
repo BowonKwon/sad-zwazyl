@@ -519,6 +519,13 @@ document.addEventListener('click', ev => {
     if (+o.dataset.i !== a) o.classList.add('bad'); q.querySelector('.why').hidden = false; return; }
   const k = ev.target.closest('.hideko .ko, .hideko .kc'); if (k) k.classList.toggle('peek');
 });
+
+if (!PRINT && location.hash) {
+  let moved = false; const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  evs.forEach(e => addEventListener(e, () => { moved = true; }, { passive: true, once: true }));
+  const land = () => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && !moved) t.scrollIntoView(); };
+  addEventListener('load', () => document.fonts.ready.then(() => { land(); requestAnimationFrame(land); }));
+}
 const hk = document.getElementById('hideko');
 if (hk) { try { hk.checked = localStorage.getItem('pl-hideko') === '1'; } catch (e) {}
   const apply = () => { document.getElementById('app').classList.toggle('hideko', hk.checked); try { localStorage.setItem('pl-hideko', hk.checked ? '1' : '0'); } catch (e) {} };
